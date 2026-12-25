@@ -12,3 +12,9 @@ and add an item with a `title`, `summary`, `publishedAt`, and optional `url`.
 Run the **Deploy static content to Pages** workflow manually to publish it
 immediately; otherwise, the next scheduled refresh will include it. Updates
 from feeds and your own posts are displayed together.
+
+The **Updates** control in the header lists recent stories and marks unseen
+stories for each browser. Selecting a notification jumps to its story on the
+page. While the page is open, it checks for new feed data every five minutes;
+feed sources themselves refresh every six hours. These are in-page
+notifications, not browser push notifications.

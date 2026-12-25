@@ -33,6 +33,33 @@
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
     </nav>
+
+    <div class="notification-widget" id="notificationWidget">
+      <button
+        class="notification-button"
+        id="notificationButton"
+        type="button"
+        aria-label="Open site update notifications"
+        aria-expanded="false"
+        aria-controls="notificationPanel"
+      >
+        <span aria-hidden="true">🔔</span>
+        <span>Updates</span>
+        <span class="notification-badge" id="notificationBadge" hidden></span>
+      </button>
+
+      <div
+        class="notification-panel"
+        id="notificationPanel"
+        aria-label="Recent site updates"
+        hidden
+      >
+        <h2>Recent updates</h2>
+        <p id="notificationSummary" role="status" aria-live="polite">Loading notifications...</p>
+        <ul class="notification-list" id="notificationList"></ul>
+        <a class="notification-all" href="#technology-updates">View all updates →</a>
+      </div>
+    </div>
   </header>
 
 

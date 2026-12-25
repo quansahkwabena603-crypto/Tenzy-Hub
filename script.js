@@ -26,9 +26,12 @@ function searchContent() {
   });
 }
 
+let currentUpdates = [];
+
 async function loadTechnologyUpdates() {
   const container = document.getElementById("technologyUpdates");
   const status = document.getElementById("updatesStatus");
+  const notificationSummary = document.getElementById("notificationSummary");
 
   try {
     const response = await fetch("technology-updates.json", { cache: "no-store" });
@@ -41,12 +44,20 @@ async function loadTechnologyUpdates() {
       throw new Error("The updates file has an invalid format");
     }
 
+    currentUpdates = updates.items;
+    const seenUpdateKeys = readSeenUpdateKeys();
+    const unreadUpdates = seenUpdateKeys === null
+      ? updates.items.slice(0, 1)
+      : updates.items.filter((update) => !seenUpdateKeys.has(getUpdateKey(update)));
+    const unreadKeys = new Set(unreadUpdates.map(getUpdateKey));
+    container.replaceChildren(...updates.items.map(createUpdateCard));
+    renderNotifications(updates, unreadKeys);
+
     if (updates.items.length === 0) {
       status.textContent = "No technology updates have been published yet.";
       return;
     }
 
-    container.replaceChildren(...updates.items.map(createUpdateCard));
     const updatedAt = new Date(updates.updatedAt);
     status.textContent = Number.isNaN(updatedAt.valueOf())
       ? "Updates are shown below."
@@ -54,12 +65,100 @@ async function loadTechnologyUpdates() {
   } catch (error) {
     console.error("Could not load technology updates:", error);
     status.textContent = "Technology updates are temporarily unavailable.";
+    notificationSummary.textContent = "Notifications are temporarily unavailable.";
   }
 }
 
-function createUpdateCard(update) {
+const seenUpdateStorageKey = "tenzyHubSeenTechnologyUpdates";
+
+function getUpdateKey(update) {
+  return [update.type, update.source, update.url || update.title, update.publishedAt].join("|");
+}
+
+function readSeenUpdateKeys() {
+  try {
+    const savedKeys = localStorage.getItem(seenUpdateStorageKey);
+    if (savedKeys === null) {
+      return null;
+    }
+
+    const parsedKeys = JSON.parse(savedKeys);
+    if (!Array.isArray(parsedKeys)) {
+      throw new TypeError("Saved update notifications must be an array");
+    }
+    return new Set(parsedKeys.filter((key) => typeof key === "string"));
+  } catch (error) {
+    console.warn("Could not read saved update notifications:", error);
+    return new Set();
+  }
+}
+
+function saveSeenUpdateKeys(updates) {
+  try {
+    localStorage.setItem(seenUpdateStorageKey, JSON.stringify(updates.map(getUpdateKey)));
+    return true;
+  } catch (error) {
+    console.warn("Could not save viewed update notifications:", error);
+    return false;
+  }
+}
+
+function renderNotifications(updates, unreadKeys) {
+  const badge = document.getElementById("notificationBadge");
+  const summary = document.getElementById("notificationSummary");
+  const list = document.getElementById("notificationList");
+  const unreadCount = unreadKeys.size;
+  const updatedAt = new Date(updates.updatedAt);
+
+  badge.hidden = unreadCount === 0;
+  badge.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
+  notificationButton.setAttribute(
+    "aria-label",
+    unreadCount > 0
+      ? `Open site update notifications, ${unreadCount} new`
+      : "Open site update notifications"
+  );
+
+  if (unreadCount > 0) {
+    summary.textContent = `${unreadCount} new technology update${unreadCount === 1 ? "" : "s"}.`;
+  } else if (Number.isNaN(updatedAt.valueOf())) {
+    summary.textContent = "Here are the latest technology updates.";
+  } else {
+    summary.textContent = `No new updates. Last checked ${updatedAt.toLocaleString()}.`;
+  }
+
+  const notifications = updates.items.slice(0, 5).map((update, index) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.className = "notification-item";
+    link.href = `#technology-update-${index}`;
+
+    const source = document.createElement("span");
+    source.className = "notification-source";
+    source.textContent = update.type === "editorial" ? "TENZY-HUB" : update.source;
+    link.append(source);
+
+    if (unreadKeys.has(getUpdateKey(update))) {
+      const label = document.createElement("span");
+      label.className = "notification-new";
+      label.textContent = "NEW";
+      link.append(label);
+    }
+
+    const title = document.createElement("span");
+    title.className = "notification-title";
+    title.textContent = update.title;
+    link.append(title);
+    item.append(link);
+    return item;
+  });
+  list.replaceChildren(...notifications);
+}
+
+function createUpdateCard(update, index) {
   const article = document.createElement("article");
   article.className = "update-card";
+  article.id = `technology-update-${index}`;
 
   const label = document.createElement("p");
   label.className = "update-source";
@@ -95,4 +194,55 @@ function createUpdateCard(update) {
   return article;
 }
 
+const notificationWidget = document.getElementById("notificationWidget");
+const notificationButton = document.getElementById("notificationButton");
+const notificationPanel = document.getElementById("notificationPanel");
+
+notificationButton.addEventListener("click", () => {
+  const isOpening = notificationPanel.hidden;
+  notificationPanel.hidden = !isOpening;
+  notificationButton.setAttribute("aria-expanded", String(isOpening));
+
+  if (isOpening && saveSeenUpdateKeys(currentUpdates)) {
+    document.getElementById("notificationBadge").hidden = true;
+    notificationButton.setAttribute("aria-label", "Open site update notifications");
+    document.getElementById("notificationSummary").textContent =
+      "You’re up to date with the latest technology updates.";
+    document.querySelectorAll(".notification-new").forEach((label) => label.remove());
+  }
+});
+
+notificationPanel.addEventListener("click", (event) => {
+  if (event.target instanceof Element && event.target.closest("a")) {
+    notificationPanel.hidden = true;
+    notificationButton.setAttribute("aria-expanded", "false");
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (!notificationWidget.contains(event.target)) {
+    notificationPanel.hidden = true;
+    notificationButton.setAttribute("aria-expanded", "false");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !notificationPanel.hidden) {
+    notificationPanel.hidden = true;
+    notificationButton.setAttribute("aria-expanded", "false");
+    notificationButton.focus();
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    loadTechnologyUpdates();
+  }
+});
+
 loadTechnologyUpdates();
+window.setInterval(() => {
+  if (document.visibilityState === "visible") {
+    loadTechnologyUpdates();
+  }
+}, 5 * 60 * 1000);
