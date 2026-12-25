@@ -1,13 +1,245 @@
 {
-  "updatedAt": "2026-12-25T00:00:00Z",
+  "updatedAt": "2026-12-25T17:26:42.240489+00:00",
   "items": [
+    {
+      "title": "I tried Adam Mosseri’s $300 Negroni and unfortunately it’s very good",
+      "summary": "I was tapping idly through Instagram stories earlier this year when a Negroni recipe stopped me in my tracks. Adam Mosseri, Meta's head of Instagram, was the author of the post. He and his friends, it said, had been working on a \"dialed\" Negroni recipe. For the uninitiated, a Negroni is a famously simple cocktail. […]",
+      "publishedAt": "2026-12-25T13:00:00+00:00",
+      "url": "https://www.theverge.com/tech/1060515/meta-instagram-adam-mosseri-negroni",
+      "source": "The Verge",
+      "type": "feed"
+    },
+    {
+      "title": "Jensen Huang and the dark side of the founder myth",
+      "summary": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post about being willing to come back signaled his regret at resigning, and he got […]",
+      "publishedAt": "2026-12-25T12:00:00+00:00",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+      "source": "The Verge",
+      "type": "feed"
+    },
+    {
+      "title": "Volkswagen is the canary in China’s automotive coal mine",
+      "summary": "Volkswagen Group is in crisis right now. The German auto giant is reeling from a $6.5 billion quarterly loss - and facing an existential threat that money alone can't fix. Some have even questioned whether it will live to see its 90th anniversary next year. Given this is a corporation that breezed through Dieselgate and […]",
+      "publishedAt": "2026-12-25T12:00:00+00:00",
+      "url": "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
+      "source": "The Verge",
+      "type": "feed"
+    },
+    {
+      "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
+      "summary": "This holiday season, give the gift of repairability.",
+      "publishedAt": "2026-12-25T11:00:28+00:00",
+      "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
     {
       "title": "Welcome to Tenzy-Hub Technology Updates",
       "summary": "This space brings together selected technology stories and updates written for Tenzy-Hub. Add your own updates to data/technology-editorial.json.",
       "publishedAt": "2026-12-25",
       "url": "",
-      "source": "Tenzy-Hub",
-      "type": "editorial"
+      "type": "editorial",
+      "source": "Tenzy-Hub"
+    },
+    {
+      "title": "Celebrate nature's wild and wacky creatures with Animal Oddballs",
+      "summary": "Ryan Reynolds narrates hilarious new docuseries for NatGeo—a sequel of sorts to last year's Underdogs",
+      "publishedAt": "2026-12-24T18:44:38+00:00",
+      "url": "https://arstechnica.com/science/2026/12/celebrate-natures-wild-and-wacky-creatures-with-animal-oddballs/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+      "summary": "Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a \"rebirth\" for the poorly received hardware. OS3 - which it calls an \"agentic operating system\" - arrives on the R1 having previously launched on macOS, Windows, and Linux in September. When the […]",
+      "publishedAt": "2026-12-24T18:00:00+00:00",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "source": "The Verge",
+      "type": "feed"
+    },
+    {
+      "title": "Aqara’s feature-rich smart thermostat is 25 percent off for today only",
+      "summary": "If your heating bills are already climbing this winter, a smart thermostat is one way to potentially keep energy costs in check without sacrificing comfort. Aqara’s Thermostat Hub W200 is a particularly feature-packed option, and now through the end of today, December 24th, it’s matching its all-time low of $119.99 ($40 off) at Amazon. Aqara’s […]",
+      "publishedAt": "2026-12-24T15:30:00+00:00",
+      "url": "https://www.theverge.com/gadgets/1062381/aqara-thermostat-hub-w200-lego-plum-blossom-deal-sale",
+      "source": "The Verge",
+      "type": "feed"
+    },
+    {
+      "title": "A spacecraft looked back at Earth to see how to spot oceans on exoplanets",
+      "summary": "Watching Earth from spacecraft to understand what living planets look like.",
+      "publishedAt": "2026-12-24T15:00:23+00:00",
+      "url": "https://arstechnica.com/science/2026/12/a-spacecraft-looked-back-at-earth-to-see-how-to-spot-oceans-on-exoplanets/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+      "summary": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the benefits($$).\" A variety of Meta employees are quoted across the filing, which was […]",
+      "publishedAt": "2026-12-24T13:08:03+00:00",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "source": "The Verge",
+      "type": "feed"
+    },
+    {
+      "title": "The best tech of 2026 wasn't the stuff companies wanted me to buy",
+      "summary": "Cheap hardware, custom firmware, and the enduring joy of doing it yourself.",
+      "publishedAt": "2026-12-24T13:00:41+00:00",
+      "url": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Here are 25 thoughtful digital gifts you can still pick up before Christmas",
+      "summary": "The window for getting gifts delivered in time for Christmas is rapidly closing, but not every present needs to be physically placed under the tree. The internet offers plenty of ways to give something thoughtful without paying a ton for expedited shipping or braving the crowds at the mall. For instance, you could surprise someone […]",
+      "publishedAt": "2026-12-24T13:00:00+00:00",
+      "url": "https://www.theverge.com/gadgets/1057836/best-digital-gift-ideas-online-cards-subscriptions-2026",
+      "source": "The Verge",
+      "type": "feed"
+    },
+    {
+      "title": "Meta ordered to stop selling smart glasses in the Netherlands",
+      "summary": "A Dutch court today ordered Meta to halt sales of its smart glasses across the country. The judge found that Meta failed to implement safeguards that would protect the privacy of other people, and that it violates Europe's GDPR regulations while processing footage from the cameras. In addition to immediately stopping sales of the glasses […]",
+      "publishedAt": "2026-12-24T12:34:55+00:00",
+      "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+      "source": "The Verge",
+      "type": "feed"
+    },
+    {
+      "title": "We made some big predictions for 2026 in spaceflight. How did we do?",
+      "summary": "We're still waiting on 14 of the 20 things we thought might happen in 2026.",
+      "publishedAt": "2026-12-24T12:00:10+00:00",
+      "url": "https://arstechnica.com/space/2026/12/we-made-some-big-predictions-for-2026-in-spaceflight-how-did-we-do/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "The night sky is not your server farm",
+      "summary": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what's the solution? Why not just blast the data centers where no one is living? Put them in orbit. Problem solved. That's what SpaceX plans to do, having recently received […]",
+      "publishedAt": "2026-12-24T12:00:00+00:00",
+      "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
+      "source": "The Verge",
+      "type": "feed"
+    },
+    {
+      "title": "The FCC is retroactively banning ‘DJI white-label’ products",
+      "summary": "The FCC has followed through on this summer's threats to retroactively ban previously approved products from nine different companies it calls \"DJI white-label entities,\" including Xtra cameras and Skyrover drones. The companies, and other retailers, have 60 days to comply. Xtra and the other companies on the list produce cameras and drones that are, shall […]",
+      "publishedAt": "2026-12-24T11:27:03+00:00",
+      "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
+      "source": "The Verge",
+      "type": "feed"
+    },
+    {
+      "title": "In Memoriam: Our top 12 Clint Eastwood films",
+      "summary": "Ars pays tribute to the late, great actor/director with a dozen of our favorite Eastwood movies.",
+      "publishedAt": "2026-12-23T23:10:59+00:00",
+      "url": "https://arstechnica.com/culture/2026/12/in-memoriam-clint-eastwood/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Facing congressional inquiries, SpaceX details its restrictions on Starlink in Ukraine",
+      "summary": "SpaceX says Air Force agreed with its restrictions on Ukrainian drone communications.",
+      "publishedAt": "2026-12-23T21:00:50+00:00",
+      "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "One of the most intricate planetary missions ever stung by its own complexity",
+      "summary": "BepiColombo's failure to ditch its sunshield could have limited impacts on scientific return.",
+      "publishedAt": "2026-12-23T19:00:10+00:00",
+      "url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+      "summary": "Without good prompts, AI writes too many words too quickly.",
+      "publishedAt": "2026-12-23T18:30:32+00:00",
+      "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Hundreds of papers include randomly generated data",
+      "summary": "Only a subset of cases present the random data as genuine, though.",
+      "publishedAt": "2026-12-23T17:50:51+00:00",
+      "url": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+      "summary": "Feared China crackdown on rare earths could slow chip production globally.",
+      "publishedAt": "2026-12-23T17:22:03+00:00",
+      "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Roku's home screen is recommending Fox apps following acquisition",
+      "summary": "Users can opt out of recommendations.",
+      "publishedAt": "2026-12-23T17:20:38+00:00",
+      "url": "https://arstechnica.com/gadgets/2026/12/rokus-home-screen-is-recommending-fox-apps-following-acquisition/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "US AI regulations, from principles to (a lack of) actions",
+      "summary": "Dr. Alondra Nelson talks about how the US might handle AI regulation.",
+      "publishedAt": "2026-12-23T16:01:07+00:00",
+      "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Starship’s triumph in Texas this week is a victory for NASA, too",
+      "summary": "Starship may be an absurd lunar lander, but NASA needs it to succeed.",
+      "publishedAt": "2026-12-23T15:34:47+00:00",
+      "url": "https://arstechnica.com/space/2026/12/starships-triumph-in-texas-this-week-is-a-victory-for-nasa-too/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "We found the crypto wallets used to funnel hundreds of millions to Trump and his sons",
+      "summary": "Artificial intelligence detected patterns across tens of thousands of transactions between dozens of accounts.",
+      "publishedAt": "2026-12-23T15:30:14+00:00",
+      "url": "https://arstechnica.com/tech-policy/2026/12/we-found-the-crypto-wallets-used-to-funnel-hundreds-of-millions-to-trump-and-his-sons/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Slate starts truck production, says deliveries will start in 2026",
+      "summary": "Now it’s time to see how many of those preorders turn into real orders.",
+      "publishedAt": "2026-12-23T14:41:35+00:00",
+      "url": "https://arstechnica.com/cars/2026/12/slates-sub-25k-electric-truck-goes-into-production/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Trump admin cites BAAJA to dismiss Washington tribe’s burial grounds lawsuit",
+      "summary": "Lummi Nation filed case 7 months before law went into effect after telecom damaged remains, cultural resources on ancestral lands.",
+      "publishedAt": "2026-12-23T12:00:55+00:00",
+      "url": "https://arstechnica.com/tech-policy/2026/12/trump-admin-cites-baaja-to-dismiss-washington-tribes-burial-grounds-lawsuit/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "Ars Technica's top video games of 2026",
+      "summary": "Wait, were there games released this year that weren't GTA VI?",
+      "publishedAt": "2026-12-23T12:00:48+00:00",
+      "url": "https://arstechnica.com/gaming/2026/12/ars-technicas-top-video-games-of-2026/",
+      "source": "Ars Technica",
+      "type": "feed"
+    },
+    {
+      "title": "NASA schedules emergency spacewalks for space station due to thermal issue",
+      "summary": "Historically, NASA has moved quickly to address issues with the cooling system.",
+      "publishedAt": "2026-12-22T23:14:44+00:00",
+      "url": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+      "source": "Ars Technica",
+      "type": "feed"
     }
   ]
 }
