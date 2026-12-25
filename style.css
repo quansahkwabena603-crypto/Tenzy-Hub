@@ -249,6 +249,68 @@ nav a:hover {
   font-weight: 700;
 }
 
+/* TECHNOLOGY UPDATES */
+
+.updates-section {
+  background: #0d111a;
+}
+
+.updates-intro {
+  max-width: 650px;
+  color: #9da8b8;
+  margin-top: 10px;
+}
+
+.updates-status {
+  color: #9da8b8;
+  margin: -20px 0 24px;
+}
+
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.update-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  background: #111620;
+  border: 1px solid #222a38;
+  border-radius: 15px;
+}
+
+.update-source {
+  color: #5ee7df;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.update-card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.update-summary,
+.update-date {
+  color: #9da8b8;
+}
+
+.update-date {
+  font-size: 13px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.update-card a {
+  color: #5ee7df;
+  font-weight: 700;
+  margin-top: 14px;
+}
+
 
 /* FEATURED */
 
@@ -386,7 +448,8 @@ footer p {
   }
 
   .cards,
-  .project-grid {
+  .project-grid,
+  .updates-grid {
     grid-template-columns: 1fr;
   }
 
