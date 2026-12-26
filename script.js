@@ -1,8 +1,18 @@
 function toggleMenu() {
   const nav = document.getElementById("navMenu");
-
+  const button = document.getElementById("menuButton");
   nav.classList.toggle("active");
+  const isOpen = nav.classList.contains("active");
+  button.setAttribute("aria-expanded", String(isOpen));
+  button.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
 }
+
+document.getElementById("menuButton").addEventListener("click", toggleMenu);
+document.getElementById("searchInput").addEventListener("input", searchContent);
+document.getElementById("siteSearchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  searchContent();
+});
 
 
 function searchContent() {
@@ -10,23 +20,36 @@ function searchContent() {
     .getElementById("searchInput")
     .value
     .toLowerCase();
+  renderUpdateCards();
+  const searchableItems = document.querySelectorAll("[data-searchable]");
+  const status = document.getElementById("searchStatus");
+  let visibleItems = 0;
 
-  const cards = document.querySelectorAll(".card");
-
-  cards.forEach(function(card) {
-
-    const text = card.textContent.toLowerCase();
-
-    if (text.includes(input)) {
-      card.style.display = "block";
-    } else {
-      card.style.display = "none";
+  searchableItems.forEach((item) => {
+    const matches = item.textContent.toLowerCase().includes(input);
+    item.hidden = !matches;
+    if (matches) {
+      visibleItems += 1;
     }
-
   });
+
+  status.textContent = input
+    ? `${visibleItems} result${visibleItems === 1 ? "" : "s"} found.`
+    : "Search across updates, projects, and learning.";
 }
 
+document.querySelectorAll("#navMenu a").forEach((link) => {
+  link.addEventListener("click", () => {
+    const nav = document.getElementById("navMenu");
+    const button = document.getElementById("menuButton");
+    nav.classList.remove("active");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Open navigation");
+  });
+});
+
 let currentUpdates = [];
+let showAllUpdates = false;
 
 async function loadTechnologyUpdates() {
   const container = document.getElementById("technologyUpdates");
@@ -50,8 +73,8 @@ async function loadTechnologyUpdates() {
       ? updates.items.slice(0, 1)
       : updates.items.filter((update) => !seenUpdateKeys.has(getUpdateKey(update)));
     const unreadKeys = new Set(unreadUpdates.map(getUpdateKey));
-    container.replaceChildren(...updates.items.map(createUpdateCard));
     renderNotifications(updates, unreadKeys);
+    searchContent();
 
     if (updates.items.length === 0) {
       status.textContent = "No technology updates have been published yet.";
@@ -59,14 +82,28 @@ async function loadTechnologyUpdates() {
     }
 
     const updatedAt = new Date(updates.updatedAt);
-    status.textContent = Number.isNaN(updatedAt.valueOf())
-      ? "Updates are shown below."
+    const feedStatus = Number.isNaN(updatedAt.valueOf())
+      ? "Latest stories are shown below."
       : `Feed checked ${updatedAt.toLocaleString()}.`;
+    status.textContent = `${feedStatus} Showing ${Math.min(6, updates.items.length)} of ${updates.items.length} stories.`;
   } catch (error) {
     console.error("Could not load technology updates:", error);
     status.textContent = "Technology updates are temporarily unavailable.";
     notificationSummary.textContent = "Notifications are temporarily unavailable.";
   }
+}
+
+function renderUpdateCards() {
+  const container = document.getElementById("technologyUpdates");
+  const showUpdatesButton = document.getElementById("showUpdatesButton");
+  const hasSearch = document.getElementById("searchInput").value.trim().length > 0;
+  const showAll = showAllUpdates || hasSearch;
+  const visibleUpdates = showAll ? currentUpdates : currentUpdates.slice(0, 6);
+
+  container.replaceChildren(...visibleUpdates.map(createUpdateCard));
+  showUpdatesButton.hidden = currentUpdates.length <= 6 || hasSearch;
+  showUpdatesButton.setAttribute("aria-expanded", String(showAllUpdates));
+  showUpdatesButton.textContent = showAllUpdates ? "Show fewer updates" : `Show all ${currentUpdates.length} updates`;
 }
 
 const seenUpdateStorageKey = "tenzyHubSeenTechnologyUpdates";
@@ -159,6 +196,7 @@ function createUpdateCard(update, index) {
   const article = document.createElement("article");
   article.className = "update-card";
   article.id = `technology-update-${index}`;
+  article.dataset.searchable = "";
 
   const label = document.createElement("p");
   label.className = "update-source";
@@ -197,6 +235,12 @@ function createUpdateCard(update, index) {
 const notificationWidget = document.getElementById("notificationWidget");
 const notificationButton = document.getElementById("notificationButton");
 const notificationPanel = document.getElementById("notificationPanel");
+const showUpdatesButton = document.getElementById("showUpdatesButton");
+
+showUpdatesButton.addEventListener("click", () => {
+  showAllUpdates = !showAllUpdates;
+  searchContent();
+});
 
 notificationButton.addEventListener("click", () => {
   const isOpening = notificationPanel.hidden;
@@ -239,6 +283,49 @@ document.addEventListener("visibilitychange", () => {
     loadTechnologyUpdates();
   }
 });
+
+let installPrompt = null;
+const installAppButton = document.getElementById("installAppButton");
+const installHelp = document.getElementById("installHelp");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+});
+
+installAppButton.addEventListener("click", async () => {
+  if (!installPrompt) {
+    installHelp.hidden = !installHelp.hidden;
+    return;
+  }
+
+  try {
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+  } catch (error) {
+    console.error("Could not open the Tenzy-Hub install prompt:", error);
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  installAppButton.hidden = true;
+  installHelp.hidden = true;
+});
+
+if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) {
+  installAppButton.hidden = true;
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch((error) => {
+        console.error("Could not register the Tenzy-Hub offline app:", error);
+      });
+  });
+}
 
 loadTechnologyUpdates();
 window.setInterval(() => {

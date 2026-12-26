@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102331">
 
-  <title>Tenzy-Hub | Knowledge. Technology. Growth.</title>
+  <title>Tenzy-Hub | Ideas, projects, learning, and updates</title>
 
   <meta
     name="description"
-    content="Tenzy-Hub is a digital space for technology, knowledge, personal growth, projects and ideas."
+    content="Explore useful updates, learning, projects, and events on Tenzy-Hub."
   >
 
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./app-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -18,19 +21,25 @@
 
   <!-- Navigation -->
   <header class="navbar">
-    <div class="logo">
+    <a class="logo" href="#home" aria-label="Tenzy-Hub home">
       <span>Tenzy</span>-Hub
-    </div>
+    </a>
 
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <button
+      class="menu-btn"
+      id="menuButton"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navMenu"
+    >☰</button>
 
     <nav id="navMenu">
       <a href="#home">Home</a>
-      <a href="#technology">Technology</a>
-      <a href="#technology-updates">Tech Updates</a>
-      <a href="#knowledge">Knowledge</a>
-      <a href="#growth">Growth</a>
+      <a href="#technology-updates">Updates</a>
       <a href="#projects">Projects</a>
+      <a href="#learning">Learning</a>
+      <a href="#events">Events</a>
       <a href="#about">About</a>
     </nav>
 
@@ -67,193 +76,203 @@
   <main>
 
     <section id="home" class="hero">
-
       <div class="hero-content">
-
         <p class="eyebrow">WELCOME TO TENZY-HUB</p>
-
-        <h1>
-          Explore Ideas.<br>
-          Build Knowledge.<br>
-          <span>Grow Beyond Limits.</span>
-        </h1>
-
+        <h1>Explore useful updates, learning, projects, and <span>events.</span></h1>
         <p class="hero-text">
-          A personal digital space for technology, knowledge,
-          creativity, projects and continuous growth.
+          Tenzy-Hub is my personal hub for ideas, projects, and learning—growing
+          one step at a time. Find useful technology updates, explore what I'm
+          building, and discover learning resources.
         </p>
-
         <div class="hero-buttons">
-          <a href="#explore" class="btn primary">Explore Hub</a>
-          <a href="#projects" class="btn secondary">View Projects</a>
+          <a href="#explore" class="btn primary">Explore the hub</a>
+          <a href="#technology-updates" class="btn secondary">Latest updates</a>
+          <button class="btn install-btn" id="installAppButton" type="button">
+            Install Tenzy-Hub
+          </button>
         </div>
-
+        <p class="install-help" id="installHelp" role="status" hidden>
+          On Android, open your browser menu and choose “Install app” or “Add to Home screen.”
+          On iPhone, use Safari’s Share button, then “Add to Home Screen.”
+        </p>
       </div>
-
+      <div class="hero-aside" aria-hidden="true">
+        <span class="hero-aside-label">A growing space</span>
+        <span class="hero-aside-mark">T<span>.</span>H</span>
+        <span class="hero-aside-caption">Ideas into progress.</span>
+      </div>
     </section>
 
-
-    <!-- Search -->
-    <section class="search-section" id="explore">
-
-      <h2>Explore Tenzy-Hub</h2>
-
-      <p>
-        Discover ideas, technology, knowledge and projects.
-      </p>
-
-      <div class="search-box">
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Search Tenzy-Hub..."
-          onkeyup="searchContent()"
-        >
-        <button onclick="searchContent()">Search</button>
+    <!-- Main destinations -->
+    <section class="section explore-section" id="explore">
+      <div class="section-title">
+        <p class="eyebrow">START HERE</p>
+        <h2>What would you like to explore?</h2>
+        <p class="section-intro">Choose a path. New material will be added as the hub grows.</p>
       </div>
 
+      <div class="destination-grid">
+        <a class="destination-card" href="#technology-updates">
+          <span class="destination-number">01</span>
+          <h3>Updates</h3>
+          <p>Browse technology stories with links to their original sources.</p>
+          <span class="destination-link">Browse updates <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="destination-card" href="#projects">
+          <span class="destination-number">02</span>
+          <h3>Projects</h3>
+          <p>See the ideas and digital experiments taking shape.</p>
+          <span class="destination-link">Explore projects <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="destination-card" href="#learning">
+          <span class="destination-number">03</span>
+          <h3>Learning</h3>
+          <p>Explore topics and resources for continuous learning.</p>
+          <span class="destination-link">Explore learning <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="destination-card" href="#events">
+          <span class="destination-number">04</span>
+          <h3>Events</h3>
+          <p>Find upcoming events when they are announced.</p>
+          <span class="destination-link">View events <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <section class="search-section" id="site-search">
+      <div class="search-content">
+        <div>
+          <p class="eyebrow">FIND YOUR WAY</p>
+          <h2>Search Tenzy-Hub</h2>
+          <p>Search updates, projects, and learning topics.</p>
+        </div>
+        <form class="search-box" id="siteSearchForm" role="search">
+          <label class="visually-hidden" for="searchInput">Search Tenzy-Hub</label>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Try “technology” or “projects”"
+          >
+          <button type="submit">Search</button>
+        </form>
+        <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+      </div>
     </section>
 
     <!-- Technology updates -->
     <section class="section updates-section" id="technology-updates">
-
-      <div class="section-title">
-        <p class="eyebrow">LATEST UPDATES</p>
-        <h2>Technology Updates</h2>
-        <p class="updates-intro">
-          A mix of technology stories from selected publications and updates
-          written for Tenzy-Hub.
-        </p>
+      <div class="section-title section-heading-row">
+        <div>
+          <p class="eyebrow">LATEST UPDATES</p>
+          <h2>Technology, at a glance</h2>
+          <p class="section-intro">
+            A selection of stories from technology publications and Tenzy-Hub.
+            Follow the source link to read the full story.
+          </p>
+        </div>
+        <span class="section-note">Sources shown on every story</span>
       </div>
 
       <p class="updates-status" id="updatesStatus" role="status" aria-live="polite">
         Loading technology updates...
       </p>
       <div class="updates-grid" id="technologyUpdates"></div>
-
-    </section>
-
-
-    <!-- Categories -->
-    <section class="section">
-
-      <div class="section-title">
-        <p class="eyebrow">EXPLORE</p>
-        <h2>What You'll Find Here</h2>
-      </div>
-
-      <div class="cards" id="contentCards">
-
-        <article class="card" id="technology">
-          <div class="icon">💻</div>
-          <h3>Technology</h3>
-          <p>
-            Discover technology, digital tools, artificial intelligence,
-            websites, apps and ideas shaping the future.
-          </p>
-          <a href="#">Explore Technology →</a>
-        </article>
-
-        <article class="card" id="knowledge">
-          <div class="icon">🧠</div>
-          <h3>Knowledge</h3>
-          <p>
-            Explore ideas, psychology, communication, strategy,
-            learning and deeper ways of understanding the world.
-          </p>
-          <a href="#">Explore Knowledge →</a>
-        </article>
-
-        <article class="card" id="growth">
-          <div class="icon">📈</div>
-          <h3>Personal Growth</h3>
-          <p>
-            Develop discipline, skills, confidence, strategic thinking
-            and a mindset focused on continuous improvement.
-          </p>
-          <a href="#">Explore Growth →</a>
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- Featured -->
-    <section class="featured">
-
-      <div>
-        <p class="eyebrow">FEATURED</p>
-
-        <h2>Learning. Building. Improving.</h2>
-
-        <p>
-          Tenzy-Hub is being built step by step as a digital foundation
-          for ideas, experiments, projects and knowledge.
-        </p>
-
-        <a href="#projects" class="btn primary">
-          Discover Projects
-        </a>
-      </div>
-
+      <button class="show-updates-button" id="showUpdatesButton" type="button" hidden>
+        Show all updates
+      </button>
     </section>
 
 
     <!-- Projects -->
-    <section class="section" id="projects">
-
+    <section class="section projects-section" id="projects">
       <div class="section-title">
         <p class="eyebrow">PROJECTS</p>
-        <h2>What I'm Building</h2>
+        <h2>Ideas in progress</h2>
+        <p class="section-intro">A look at what I'm building and exploring, one step at a time.</p>
       </div>
 
       <div class="project-grid">
-
-        <article class="project-card">
-          <span>01</span>
+        <article class="project-card" data-searchable>
+          <span class="project-number">01 / PLATFORM</span>
           <h3>Tenzy-Hub</h3>
           <p>
-            A growing personal digital platform for projects,
-            knowledge and ideas.
+            A personal digital hub for sharing ideas, learning, projects,
+            useful updates, and more over time.
           </p>
         </article>
-
-        <article class="project-card">
-          <span>02</span>
+        <article class="project-card" data-searchable>
+          <span class="project-number">02 / EXPERIMENTS</span>
           <h3>Digital Experiments</h3>
           <p>
-            Exploring websites, applications, automation and
-            emerging technologies.
+            Exploring websites, applications, automation, and emerging
+            technologies through hands-on projects.
           </p>
         </article>
-
-        <article class="project-card">
-          <span>03</span>
-          <h3>Future Projects</h3>
+        <article class="project-card" data-searchable>
+          <span class="project-number">03 / WHAT'S NEXT</span>
+          <h3>Future ideas</h3>
           <p>
-            New ideas will continue to be developed and added
-            as Tenzy-Hub evolves.
+            New ideas will be added as they become clear and ready to share.
           </p>
         </article>
-
       </div>
-
     </section>
 
+    <!-- Learning -->
+    <section class="section learning-section" id="learning">
+      <div class="section-title">
+        <p class="eyebrow">LEARNING</p>
+        <h2>Keep discovering</h2>
+        <p class="section-intro">
+          A growing collection of topics to explore. Learning resources will be
+          added and clearly attributed as they are selected.
+        </p>
+      </div>
+      <div class="learning-grid">
+        <article class="learning-card" data-searchable>
+          <span class="learning-index">A</span>
+          <h3>Technology</h3>
+          <p>Digital tools, artificial intelligence, websites, apps, and ideas shaping the future.</p>
+        </article>
+        <article class="learning-card" data-searchable>
+          <span class="learning-index">B</span>
+          <h3>Knowledge</h3>
+          <p>Psychology, communication, strategy, and ways to understand the world.</p>
+        </article>
+        <article class="learning-card" data-searchable>
+          <span class="learning-index">C</span>
+          <h3>Personal growth</h3>
+          <p>Skills, discipline, confidence, and a mindset focused on steady improvement.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section class="section events-section" id="events">
+      <div class="section-title">
+        <p class="eyebrow">EVENTS</p>
+        <h2>What's coming up</h2>
+        <p class="section-intro">Upcoming events will be listed here with their date, time, and source.</p>
+      </div>
+      <div class="empty-state">
+        <span class="empty-state-mark" aria-hidden="true">—</span>
+        <h3>No events posted yet</h3>
+        <p>Check back later. Event details will be added when they are confirmed.</p>
+      </div>
+    </section>
 
     <!-- About -->
     <section class="about" id="about">
 
       <p class="eyebrow">ABOUT TENZY-HUB</p>
 
-      <h2>Building My Digital Foundation</h2>
+      <h2>A personal hub, growing over time</h2>
 
       <p>
-        Tenzy-Hub is my personal digital home for sharing projects,
-        knowledge, ideas, technology and personal growth.
-        The goal is simple: start small, learn continuously,
-        and build something better over time.
+        Tenzy-Hub is my personal space for ideas, projects, and learning.
+        It is being built step by step, with useful and clearly sourced
+        information for everyone who visits.
       </p>
 
     </section>

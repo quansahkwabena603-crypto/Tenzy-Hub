@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Tenzy-Hub",
+  "short_name": "Tenzy-Hub",
+  "description": "Explore useful updates, learning, projects, and events.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f8",
+  "theme_color": "#102331",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

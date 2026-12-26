@@ -18,3 +18,12 @@ stories for each browser. Selecting a notification jumps to its story on the
 page. While the page is open, it checks for new feed data every five minutes;
 feed sources themselves refresh every six hours. These are in-page
 notifications, not browser push notifications.
+
+## Installable website app
+
+Tenzy-Hub includes a web app manifest and service worker so supported browsers
+can offer an **Install Tenzy-Hub** option. On Android, use the browser menu to
+install or add the site to the home screen. On iPhone, open the site in Safari,
+tap Share, then choose **Add to Home Screen**. The app shell and most recently
+cached updates can be available offline. This is an installable website, not
+yet a separately published Google Play or Apple App Store app.
