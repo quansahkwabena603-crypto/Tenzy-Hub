@@ -1,6 +1,14 @@
 {
-  "updatedAt": "2026-12-26T12:26:05.018950+00:00",
+  "updatedAt": "2026-12-26T15:55:40.859544+00:00",
   "items": [
+    {
+      "title": "One company says Congress just gave it a green light for deep-sea mining",
+      "summary": "The Trump administration just certified one company's plans to mine the deep sea, the latest step in a contentious saga over what rules would govern such an endeavor. Democrats and lawmakers from other countries have criticized the Trump administration for attempting to unilaterally allow mining companies to raid the seafloor while international negotiations are still […]",
+      "publishedAt": "2026-12-26T13:00:00+00:00",
+      "url": "https://www.theverge.com/report/1062338/deep-sea-mining-battery-minerals-tmc-trump-baaja-permit",
+      "source": "The Verge",
+      "type": "feed"
+    },
     {
       "title": "Europe finally builds world-class EVs — but will Americans pay the price?",
       "summary": "Driven gently, the 2027 BMW iX3 50 xDrive can range for a class-whipping 430 miles in the real world, about 130 more than a Tesla Model Y Performance - enough for useful extra hours on the road before you recharge, especially around town. I tested BMW's much-hyped \"Neue Klasse\" EV alongside the 2027 Mercedes-Benz GLC […]",
@@ -119,14 +127,6 @@
       "publishedAt": "2026-12-24T12:00:10+00:00",
       "url": "https://arstechnica.com/space/2026/12/we-made-some-big-predictions-for-2026-in-spaceflight-how-did-we-do/",
       "source": "Ars Technica",
-      "type": "feed"
-    },
-    {
-      "title": "The night sky is not your server farm",
-      "summary": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what's the solution? Why not just blast the data centers where no one is living? Put them in orbit. Problem solved. That's what SpaceX plans to do, having recently received […]",
-      "publishedAt": "2026-12-24T12:00:00+00:00",
-      "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
-      "source": "The Verge",
       "type": "feed"
     },
     {
