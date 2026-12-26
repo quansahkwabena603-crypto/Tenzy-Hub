@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "smart-site-search",
+      "title": "Smart site search added",
+      "summary": "Search page information and published product picks using everyday words and related terms. Search stays on your device.",
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "id": "website-sharing",
+      "title": "Website sharing added",
+      "summary": "Share Tenzy-Hub with your phone’s share menu, copy its link, and see improved social previews.",
+      "publishedAt": "2026-12-26"
+    }
+  ]
+}

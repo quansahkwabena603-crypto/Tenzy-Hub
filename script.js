@@ -17,6 +17,7 @@ document.getElementById("assistantSearchForm").addEventListener("submit", (event
   event.preventDefault();
   searchSiteContent(document.getElementById("assistantSearchInput").value);
 });
+document.getElementById("siteUpdatesButton").addEventListener("click", toggleSiteUpdates);
 document.getElementById("shareButton").addEventListener("click", shareWebsite);
 
 async function shareWebsite() {
@@ -426,7 +427,135 @@ function createExternalLink(url, label) {
 const notificationWidget = document.getElementById("notificationWidget");
 const notificationButton = document.getElementById("notificationButton");
 const notificationPanel = document.getElementById("notificationPanel");
+const siteUpdatesWidget = document.getElementById("siteUpdatesWidget");
+const siteUpdatesButton = document.getElementById("siteUpdatesButton");
+const siteUpdatesPanel = document.getElementById("siteUpdatesPanel");
 const showUpdatesButton = document.getElementById("showUpdatesButton");
+const seenSiteUpdateStorageKey = "tenzyHubSeenSiteUpdates";
+
+function readSeenSiteUpdateIds() {
+  try {
+    const savedIds = localStorage.getItem(seenSiteUpdateStorageKey);
+    if (savedIds === null) {
+      return new Set();
+    }
+
+    const parsedIds = JSON.parse(savedIds);
+    if (!Array.isArray(parsedIds)) {
+      throw new TypeError("Saved website updates must be an array");
+    }
+    return new Set(parsedIds.filter((id) => typeof id === "string"));
+  } catch (error) {
+    console.warn("Could not read saved website updates:", error);
+    return new Set();
+  }
+}
+
+function saveSeenSiteUpdateIds(items) {
+  try {
+    localStorage.setItem(seenSiteUpdateStorageKey, JSON.stringify(items.map((item) => item.id)));
+    return true;
+  } catch (error) {
+    console.warn("Could not save viewed website updates:", error);
+    return false;
+  }
+}
+
+function renderSiteUpdates(items) {
+  const seenIds = readSeenSiteUpdateIds();
+  const unreadItems = items.filter((item) => !seenIds.has(item.id));
+  const badge = document.getElementById("siteUpdateBadge");
+  badge.hidden = unreadItems.length === 0;
+  badge.textContent = unreadItems.length > 9 ? "9+" : String(unreadItems.length);
+  siteUpdatesButton.setAttribute(
+    "aria-label",
+    unreadItems.length > 0
+      ? `Open website changes, ${unreadItems.length} new`
+      : "Open website changes"
+  );
+
+  const updateElements = items.map((item) => {
+    const listItem = document.createElement("li");
+    listItem.className = "site-update-item";
+    listItem.dataset.updateId = item.id;
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.title;
+    listItem.append(heading);
+
+    if (!seenIds.has(item.id)) {
+      const label = document.createElement("span");
+      label.className = "site-update-new";
+      label.textContent = "NEW";
+      listItem.append(label);
+    }
+
+    const summary = document.createElement("p");
+    summary.textContent = item.summary;
+    listItem.append(summary);
+
+    const date = document.createElement("time");
+    date.dateTime = item.publishedAt;
+    date.textContent = new Date(`${item.publishedAt}T00:00:00`).toLocaleDateString();
+    listItem.append(date);
+    return listItem;
+  });
+  document.getElementById("siteUpdatesList").replaceChildren(...updateElements);
+}
+
+async function loadSiteUpdates() {
+  const status = document.getElementById("siteUpdatesStatus");
+
+  try {
+    const response = await fetch("site-updates.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`Website updates request failed (${response.status})`);
+    }
+
+    const updates = await response.json();
+    if (!Array.isArray(updates.items)
+      || !updates.items.every((item) =>
+        item
+        && typeof item.id === "string"
+        && typeof item.title === "string"
+        && typeof item.summary === "string"
+        && !Number.isNaN(Date.parse(item.publishedAt)))) {
+      throw new Error("The website updates file has an invalid format");
+    }
+
+    renderSiteUpdates(updates.items.slice(0, 10));
+    status.textContent = updates.items.length > 0
+      ? `${updates.items.length} recent website change${updates.items.length === 1 ? "" : "s"}.`
+      : "There are no website updates yet.";
+  } catch (error) {
+    console.error("Could not load website updates:", error);
+    status.textContent = "Website changes are temporarily unavailable.";
+  }
+}
+
+function toggleSiteUpdates() {
+  const isOpening = siteUpdatesPanel.hidden;
+  siteUpdatesPanel.hidden = !isOpening;
+  siteUpdatesButton.setAttribute("aria-expanded", String(isOpening));
+
+  if (isOpening) {
+    const items = [...document.querySelectorAll(".site-update-item")];
+    if (items.length > 0 && saveSeenSiteUpdateIds(
+      items.map((item) => ({ id: item.dataset.updateId }))
+    )) {
+      document.getElementById("siteUpdateBadge").hidden = true;
+      siteUpdatesButton.setAttribute("aria-label", "Open website changes");
+      document.querySelectorAll(".site-update-new").forEach((label) => label.remove());
+    }
+  }
+}
+
+document.addEventListener("click", (event) => {
+  if (!siteUpdatesWidget.contains(event.target)) {
+    siteUpdatesPanel.hidden = true;
+    siteUpdatesButton.setAttribute("aria-expanded", "false");
+  }
+});
 
 showUpdatesButton.addEventListener("click", () => {
   showAllProducts = !showAllProducts;
@@ -462,6 +591,12 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !siteUpdatesPanel.hidden) {
+    siteUpdatesPanel.hidden = true;
+    siteUpdatesButton.setAttribute("aria-expanded", "false");
+    siteUpdatesButton.focus();
+  }
+
   if (event.key === "Escape" && !notificationPanel.hidden) {
     notificationPanel.hidden = true;
     notificationButton.setAttribute("aria-expanded", "false");
@@ -519,6 +654,7 @@ if ("serviceWorker" in navigator) {
 }
 
 loadProductRecommendations();
+loadSiteUpdates();
 window.setInterval(() => {
   if (document.visibilityState === "visible") {
     loadProductRecommendations();

@@ -208,6 +208,111 @@ nav a:hover {
   margin-top: 14px;
 }
 
+.site-updates-widget {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.site-updates-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+
+.site-updates-button:hover,
+.site-updates-button:focus-visible {
+  border-color: var(--accent);
+}
+
+.site-update-badge {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #b44d25;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.site-updates-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1001;
+  width: min(380px, calc(100vw - 24px));
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 16px 42px rgba(25, 40, 56, 0.16);
+}
+
+.site-updates-panel[hidden] {
+  display: none;
+}
+
+.site-updates-panel h2 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.site-updates-panel > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.site-updates-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.site-update-item {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--canvas);
+}
+
+.site-update-item h3 {
+  display: inline;
+  font-size: 14px;
+}
+
+.site-update-new {
+  display: inline-block;
+  margin-left: 8px;
+  color: #a33e19;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.site-update-item p,
+.site-update-item time {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.site-update-item p {
+  margin-top: 3px;
+}
+
+.site-update-item time {
+  margin-top: 7px;
+}
+
 
 /* HERO */
 

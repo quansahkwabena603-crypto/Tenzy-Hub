@@ -1,4 +1,4 @@
-const CACHE_NAME = "tenzy-hub-shell-v5";
+const CACHE_NAME = "tenzy-hub-shell-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,9 +7,11 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./app-icon.svg",
   "./product-recommendations.json",
+  "./site-updates.json",
 ];
 const INDEX_URL = new URL("./index.html", self.registration.scope).href;
 const PRODUCTS_URL = new URL("./product-recommendations.json", self.registration.scope).href;
+const SITE_UPDATES_URL = new URL("./site-updates.json", self.registration.scope).href;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -62,6 +64,20 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(async () => (await caches.match(PRODUCTS_URL)) || Response.error())
+    );
+    return;
+  }
+
+  if (url.pathname.endsWith("/site-updates.json")) {
+    event.respondWith(
+      fetch(request)
+        .then(async (response) => {
+          if (response.ok) {
+            await caches.open(CACHE_NAME).then((cache) => cache.put(SITE_UPDATES_URL, response.clone()));
+          }
+          return response;
+        })
+        .catch(async () => (await caches.match(SITE_UPDATES_URL)) || Response.error())
     );
     return;
   }

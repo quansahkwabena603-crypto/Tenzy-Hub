@@ -81,6 +81,25 @@
         <a class="notification-all" href="#product-recommendations">View product picks →</a>
       </div>
     </div>
+
+    <div class="site-updates-widget" id="siteUpdatesWidget">
+      <button
+        class="site-updates-button"
+        id="siteUpdatesButton"
+        type="button"
+        aria-label="Open website changes"
+        aria-expanded="false"
+        aria-controls="siteUpdatesPanel"
+      >
+        <span>What’s new</span>
+        <span class="site-update-badge" id="siteUpdateBadge" hidden></span>
+      </button>
+      <div class="site-updates-panel" id="siteUpdatesPanel" hidden>
+        <h2>Website changes</h2>
+        <p id="siteUpdatesStatus" role="status" aria-live="polite">Loading website changes...</p>
+        <ul class="site-updates-list" id="siteUpdatesList"></ul>
+      </div>
+    </div>
   </header>
 
 

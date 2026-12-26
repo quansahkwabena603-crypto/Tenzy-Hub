@@ -31,6 +31,12 @@ against published product picks and page information using local keyword and
 synonym matching. It does not connect to an AI provider or send search
 questions off the device. This is smart search, not an AI chat model.
 
+## Website changes
+
+The **What’s new** control shows a `NEW` badge for update notes the visitor has
+not opened yet. Add dated, visitor-facing entries to `site-updates.json` when a
+site change is published so people can see what changed.
+
 ## Installable website app
 
 Tenzy-Hub includes a web app manifest and service worker so supported browsers
@@ -46,3 +52,8 @@ for public reading while keeping drafts, project work, and plans owner-only.
 Follow [`supabase/README.md`](supabase/README.md) to set the owner UUID before
 running the schema. This is only the database foundation; the live website is
 not yet connected to Supabase and no dashboard login is available yet.
+
+The planned website-building assistant will be private to the owner, prepare
+drafts for approval, and record published changes in the public update log.
+It needs owner authentication and a secure server-side AI connection. Do not
+put an AI provider's secret key in this static website.
