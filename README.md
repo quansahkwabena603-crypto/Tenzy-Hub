@@ -27,3 +27,11 @@ install or add the site to the home screen. On iPhone, open the site in Safari,
 tap Share, then choose **Add to Home Screen**. The app shell and most recently
 cached updates can be available offline. This is an installable website, not
 yet a separately published Google Play or Apple App Store app.
+
+## Private project and publishing dashboard
+
+The Supabase database schema and owner-only access rules are prepared in
+[`supabase/schema.sql`](supabase/schema.sql). Follow
+[`supabase/README.md`](supabase/README.md) to create your owner account and run
+the schema. This sets up the database only; the website is not connected to
+Supabase until the project URL and a publishable/anon key are configured.
