@@ -13,6 +13,10 @@ document.getElementById("siteSearchForm").addEventListener("submit", (event) => 
   event.preventDefault();
   searchProducts();
 });
+document.getElementById("assistantSearchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  searchSiteContent(document.getElementById("assistantSearchInput").value);
+});
 document.getElementById("shareButton").addEventListener("click", shareWebsite);
 
 async function shareWebsite() {
@@ -164,6 +168,111 @@ function searchProducts() {
   document.getElementById("searchStatus").textContent = query
     ? `${matchingProducts.length} product pick${matchingProducts.length === 1 ? "" : "s"} found.`
     : "Search published product recommendations.";
+}
+
+const searchAliases = {
+  affordable: ["cheap", "budget", "low-cost", "price", "value"],
+  best: ["recommended", "recommendation", "useful", "helpful"],
+  buy: ["purchase", "shop", "product", "products"],
+  checked: ["verified", "trusted", "trustworthy", "legitimate", "official", "source"],
+  cheap: ["affordable", "budget", "low-cost", "price", "value"],
+  help: ["useful", "helpful", "solve", "need"],
+  latest: ["new", "recent", "updated", "checked"],
+  legitimate: ["trusted", "trustworthy", "verified", "official", "source"],
+  products: ["product", "buy", "shop", "recommendation"],
+  trusted: ["trustworthy", "legitimate", "verified", "official", "source"],
+};
+const searchStopWords = new Set([
+  "a", "about", "an", "and", "are", "can", "do", "for", "find", "from", "i",
+  "in", "is", "it", "me", "of", "on", "or", "please", "show", "some", "the",
+  "this", "to", "want", "what", "where", "with", "you",
+]);
+
+function normalizeSearchWords(value) {
+  return value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+}
+
+function scoreSiteDocument(document, queryWords) {
+  const titleWords = new Set(normalizeSearchWords(document.title));
+  const contentWords = new Set(normalizeSearchWords(document.content));
+  let score = 0;
+
+  for (const word of queryWords) {
+    const relatedWords = [word, ...(searchAliases[word] || [])];
+    if (relatedWords.some((related) => titleWords.has(related))) {
+      score += 4;
+    } else if (relatedWords.some((related) => contentWords.has(related))) {
+      score += 1;
+    }
+  }
+
+  return score;
+}
+
+function searchSiteContent(query) {
+  const status = document.getElementById("assistantSearchStatus");
+  const results = document.getElementById("assistantSearchResults");
+  const queryWords = [...new Set(normalizeSearchWords(query))]
+    .filter((word) => !searchStopWords.has(word));
+  results.replaceChildren();
+
+  if (queryWords.length === 0) {
+    status.textContent = "Try a product name, need, or topic to search.";
+    return;
+  }
+
+  const sections = [...document.querySelectorAll("main > section")]
+    .filter((section) => section.id !== "site-search")
+    .map((section) => {
+      const heading = section.querySelector("h1, h2, h3");
+      const description = [...section.querySelectorAll("p")]
+        .find((paragraph) => !paragraph.closest("form") && !paragraph.hasAttribute("role"));
+      return {
+        title: heading?.textContent.trim() || "Tenzy-Hub",
+        content: description?.textContent.trim() || "",
+        excerpt: description?.textContent.trim() || "",
+        href: `#${section.id}`,
+      };
+    });
+
+  const products = currentProducts.map((product) => ({
+    title: product.name,
+    content: `${product.category} ${product.summary} ${product.reason} ${product.sourceName}`,
+    excerpt: `${product.category} — ${product.summary} ${product.reason}`,
+    href: safeHttpsUrl(product.officialUrl),
+    external: true,
+  }));
+  const matches = [...products, ...sections]
+    .map((item) => ({ ...item, score: scoreSiteDocument(item, queryWords) }))
+    .filter((item) => item.score > 0)
+    .sort((first, second) => second.score - first.score)
+    .slice(0, 5);
+
+  if (matches.length === 0) {
+    status.textContent = "I couldn’t find a match in the published products or page information. Try different words.";
+    return;
+  }
+
+  status.textContent = `Found ${matches.length} helpful result${matches.length === 1 ? "" : "s"} on Tenzy-Hub.`;
+  results.replaceChildren(...matches.map((match) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = match.href || "#product-recommendations";
+    link.textContent = match.external ? `${match.title} — Official product details` : match.title;
+    if (match.external) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+    item.append(link);
+
+    if (match.excerpt) {
+      const excerpt = document.createElement("p");
+      excerpt.textContent = match.excerpt;
+      item.append(excerpt);
+    }
+
+    return item;
+  }));
 }
 
 const seenProductStorageKey = "tenzyHubSeenProductRecommendations";

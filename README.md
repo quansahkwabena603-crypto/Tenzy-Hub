@@ -24,6 +24,13 @@ link on browsers without a share sheet. Open Graph and X/Twitter metadata help
 social apps show the site name and description with the link. Product
 recommendations must be published before friends can browse product resources.
 
+## Searching the site
+
+The site search helper accepts everyday-language queries and matches them
+against published product picks and page information using local keyword and
+synonym matching. It does not connect to an AI provider or send search
+questions off the device. This is smart search, not an AI chat model.
+
 ## Installable website app
 
 Tenzy-Hub includes a web app manifest and service worker so supported browsers

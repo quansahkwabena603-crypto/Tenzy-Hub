@@ -171,6 +171,24 @@
         </form>
         <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
       </div>
+      <div class="search-assistant" aria-labelledby="searchAssistantTitle">
+        <div>
+          <h3 id="searchAssistantTitle">Ask the site search helper</h3>
+          <p>Describe what you’re looking for. It searches published product picks and information on this page.</p>
+        </div>
+        <form class="search-box assistant-search-box" id="assistantSearchForm" role="search">
+          <label class="visually-hidden" for="assistantSearchInput">Describe what you want to find</label>
+          <input
+            type="search"
+            id="assistantSearchInput"
+            placeholder="For example: products from trusted sources"
+          >
+          <button type="submit">Find</button>
+        </form>
+        <p class="assistant-search-note">Search runs on this device; it does not send your question to an AI service.</p>
+        <p class="assistant-search-status" id="assistantSearchStatus" role="status" aria-live="polite"></p>
+        <ul class="assistant-search-results" id="assistantSearchResults"></ul>
+      </div>
     </section>
 
     <!-- About -->
