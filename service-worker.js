@@ -1,4 +1,4 @@
-const CACHE_NAME = "tenzy-hub-shell-v3";
+const CACHE_NAME = "tenzy-hub-shell-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,10 +6,10 @@ const APP_SHELL = [
   "./script.js",
   "./manifest.webmanifest",
   "./app-icon.svg",
-  "./technology-updates.json",
+  "./product-recommendations.json",
 ];
 const INDEX_URL = new URL("./index.html", self.registration.scope).href;
-const UPDATES_URL = new URL("./technology-updates.json", self.registration.scope).href;
+const PRODUCTS_URL = new URL("./product-recommendations.json", self.registration.scope).href;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -52,16 +52,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.endsWith("/technology-updates.json")) {
+  if (url.pathname.endsWith("/product-recommendations.json")) {
     event.respondWith(
       fetch(request)
         .then(async (response) => {
           if (response.ok) {
-            await caches.open(CACHE_NAME).then((cache) => cache.put(UPDATES_URL, response.clone()));
+            await caches.open(CACHE_NAME).then((cache) => cache.put(PRODUCTS_URL, response.clone()));
           }
           return response;
         })
-        .catch(async () => (await caches.match(UPDATES_URL)) || Response.error())
+        .catch(async () => (await caches.match(PRODUCTS_URL)) || Response.error())
     );
     return;
   }

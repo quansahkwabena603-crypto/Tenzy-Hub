@@ -1,15 +1,19 @@
 # Supabase setup for Tenzy-Hub
 
-This schema stores three kinds of content:
+This schema stores four kinds of content:
 
-- **Posts:** private drafts; only published posts are visible to visitors.
-- **Projects:** private drafts; only published projects are visible to visitors.
+- **Product recommendations:** drafts are private; only published
+  recommendations are visible to visitors. Each has an official source and
+  the date it was checked; affiliate URLs are optional.
+- **Posts:** private owner-only notes.
+- **Projects:** private to the owner and never exposed to visitors.
 - **Plans:** private to the owner at all times.
 
 Row Level Security (RLS) is enabled on every table. The configured owner UUID
 is stored in a private schema that browser clients cannot read or change.
-Visitors can read published posts and projects but cannot create, edit, or
-delete content. Do not add a service-role or secret key to the website.
+Visitors can read published product recommendations but cannot create, edit,
+or delete content. Posts, projects, and plans are owner-only. Do not add a
+service-role or secret key to the website.
 
 ## Prepare the owner account
 
@@ -28,12 +32,13 @@ delete content. Do not add a service-role or secret key to the website.
 4. Run the complete SQL file. It stops with an error if the placeholder was
    not replaced. Running it again updates the configured owner and safely
    recreates the policies.
-5. Confirm that `posts`, `projects`, and `plans` appear under **Table Editor**.
+5. Confirm that `product_recommendations`, `projects`, and `plans` appear under
+   **Table Editor**.
 
 Keep public sign-ups disabled if the project does not need visitor accounts.
 The owner-only database rules still apply even if other accounts exist.
 
 This prepares the secure database only; it does not connect the live website
-or create its dashboard. Next, the site can be connected using the Supabase
-project URL and a **publishable** (or legacy `anon`) key. Never use a
-`service_role` or secret key in browser code.
+or create its dashboard. The next step is connecting the product list with
+the Supabase project URL and a **publishable** (or legacy `anon`) key. Never
+use a `service_role` or secret key in browser code.

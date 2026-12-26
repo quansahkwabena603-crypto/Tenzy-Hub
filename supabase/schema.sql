@@ -80,6 +80,23 @@ create table if not exists public.posts (
   check (status <> 'published' or published_at is not null)
 );
 
+create table if not exists public.product_recommendations (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(trim(name)) between 1 and 180),
+  category text not null check (char_length(trim(category)) between 1 and 80),
+  summary text not null check (char_length(trim(summary)) between 1 and 500),
+  why_recommended text not null default '',
+  source_name text not null check (char_length(trim(source_name)) between 1 and 120),
+  official_url text not null check (official_url ~ '^https://'),
+  affiliate_url text check (affiliate_url is null or affiliate_url ~ '^https://'),
+  checked_at date not null,
+  status text not null default 'draft' check (status in ('draft', 'published')),
+  published_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (status <> 'published' or published_at is not null)
+);
+
 create table if not exists public.projects (
   id uuid primary key default gen_random_uuid(),
   title text not null check (char_length(trim(title)) between 1 and 180),
@@ -108,6 +125,10 @@ create or replace trigger posts_set_updated_at
 before update on public.posts
 for each row execute function public.set_updated_at();
 
+create or replace trigger product_recommendations_set_updated_at
+before update on public.product_recommendations
+for each row execute function public.set_updated_at();
+
 create or replace trigger projects_set_updated_at
 before update on public.projects
 for each row execute function public.set_updated_at();
@@ -117,21 +138,24 @@ before update on public.plans
 for each row execute function public.set_updated_at();
 
 alter table public.posts enable row level security;
+alter table public.product_recommendations enable row level security;
 alter table public.projects enable row level security;
 alter table public.plans enable row level security;
 
-revoke all on table public.posts, public.projects, public.plans
+revoke all on table public.posts, public.product_recommendations, public.projects, public.plans
 from public, anon, authenticated;
 
-grant select on table public.posts, public.projects to anon, authenticated;
-grant insert, update, delete on table public.posts, public.projects to authenticated;
+grant select on table public.product_recommendations to anon, authenticated;
+grant insert, update, delete on table public.product_recommendations to authenticated;
+grant select, insert, update, delete on table public.posts, public.projects to authenticated;
 grant select, insert, update, delete on table public.plans to authenticated;
 
 drop policy if exists "Published posts are public; owner can read all" on public.posts;
-create policy "Published posts are public; owner can read all"
+drop policy if exists "Only owner can access posts" on public.posts;
+create policy "Only owner can access posts"
 on public.posts for select
-to anon, authenticated
-using (status = 'published' or (select public.is_tenzy_owner()));
+to authenticated
+using ((select public.is_tenzy_owner()));
 
 drop policy if exists "Only owner can create posts" on public.posts;
 create policy "Only owner can create posts"
@@ -152,11 +176,38 @@ on public.posts for delete
 to authenticated
 using ((select public.is_tenzy_owner()));
 
-drop policy if exists "Published projects are public; owner can read all" on public.projects;
-create policy "Published projects are public; owner can read all"
-on public.projects for select
+drop policy if exists "Published product recommendations are public; owner can read all"
+on public.product_recommendations;
+create policy "Published product recommendations are public; owner can read all"
+on public.product_recommendations for select
 to anon, authenticated
 using (status = 'published' or (select public.is_tenzy_owner()));
+
+drop policy if exists "Only owner can create product recommendations" on public.product_recommendations;
+create policy "Only owner can create product recommendations"
+on public.product_recommendations for insert
+to authenticated
+with check ((select public.is_tenzy_owner()));
+
+drop policy if exists "Only owner can update product recommendations" on public.product_recommendations;
+create policy "Only owner can update product recommendations"
+on public.product_recommendations for update
+to authenticated
+using ((select public.is_tenzy_owner()))
+with check ((select public.is_tenzy_owner()));
+
+drop policy if exists "Only owner can delete product recommendations" on public.product_recommendations;
+create policy "Only owner can delete product recommendations"
+on public.product_recommendations for delete
+to authenticated
+using ((select public.is_tenzy_owner()));
+
+drop policy if exists "Published projects are public; owner can read all" on public.projects;
+drop policy if exists "Only owner can access projects" on public.projects;
+create policy "Only owner can access projects"
+on public.projects for select
+to authenticated
+using ((select public.is_tenzy_owner()));
 
 drop policy if exists "Only owner can create projects" on public.projects;
 create policy "Only owner can create projects"

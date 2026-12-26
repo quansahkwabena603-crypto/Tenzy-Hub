@@ -8,35 +8,11 @@ function toggleMenu() {
 }
 
 document.getElementById("menuButton").addEventListener("click", toggleMenu);
-document.getElementById("searchInput").addEventListener("input", searchContent);
+document.getElementById("searchInput").addEventListener("input", searchProducts);
 document.getElementById("siteSearchForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  searchContent();
+  searchProducts();
 });
-
-
-function searchContent() {
-  const input = document
-    .getElementById("searchInput")
-    .value
-    .toLowerCase();
-  renderUpdateCards();
-  const searchableItems = document.querySelectorAll("[data-searchable]");
-  const status = document.getElementById("searchStatus");
-  let visibleItems = 0;
-
-  searchableItems.forEach((item) => {
-    const matches = item.textContent.toLowerCase().includes(input);
-    item.hidden = !matches;
-    if (matches) {
-      visibleItems += 1;
-    }
-  });
-
-  status.textContent = input
-    ? `${visibleItems} result${visibleItems === 1 ? "" : "s"} found.`
-    : "Search across updates, projects, and learning.";
-}
 
 document.querySelectorAll("#navMenu a").forEach((link) => {
   link.addEventListener("click", () => {
@@ -48,134 +24,171 @@ document.querySelectorAll("#navMenu a").forEach((link) => {
   });
 });
 
-let currentUpdates = [];
-let showAllUpdates = false;
+let currentProducts = [];
+let showAllProducts = false;
 
-async function loadTechnologyUpdates() {
-  const container = document.getElementById("technologyUpdates");
+function safeHttpsUrl(value) {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password
+      ? url.href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function isValidProduct(product) {
+  return product
+    && typeof product.name === "string"
+    && typeof product.category === "string"
+    && typeof product.summary === "string"
+    && typeof product.reason === "string"
+    && typeof product.sourceName === "string"
+    && safeHttpsUrl(product.officialUrl)
+    && (!product.affiliateUrl || safeHttpsUrl(product.affiliateUrl))
+    && !Number.isNaN(Date.parse(product.checkedAt));
+}
+
+async function loadProductRecommendations() {
   const status = document.getElementById("updatesStatus");
   const notificationSummary = document.getElementById("notificationSummary");
 
   try {
-    const response = await fetch("technology-updates.json", { cache: "no-store" });
+    const response = await fetch("product-recommendations.json", { cache: "no-store" });
     if (!response.ok) {
-      throw new Error(`Update request failed (${response.status})`);
+      throw new Error(`Product recommendations request failed (${response.status})`);
     }
 
-    const updates = await response.json();
-    if (!Array.isArray(updates.items)) {
-      throw new Error("The updates file has an invalid format");
+    const recommendations = await response.json();
+    if (!Array.isArray(recommendations.items) || !recommendations.items.every(isValidProduct)) {
+      throw new Error("The product recommendations file has an invalid format");
     }
 
-    currentUpdates = updates.items;
-    const seenUpdateKeys = readSeenUpdateKeys();
-    const unreadUpdates = seenUpdateKeys === null
-      ? updates.items.slice(0, 1)
-      : updates.items.filter((update) => !seenUpdateKeys.has(getUpdateKey(update)));
-    const unreadKeys = new Set(unreadUpdates.map(getUpdateKey));
-    renderNotifications(updates, unreadKeys);
-    searchContent();
+    currentProducts = recommendations.items;
+    const seenKeys = readSeenProductKeys();
+    const unread = seenKeys === null
+      ? currentProducts.slice(0, 1)
+      : currentProducts.filter((product) => !seenKeys.has(getProductKey(product)));
+    renderNotifications(recommendations, new Set(unread.map(getProductKey)));
+    searchProducts();
 
-    if (updates.items.length === 0) {
-      status.textContent = "No technology updates have been published yet.";
+    if (currentProducts.length === 0) {
+      status.textContent = "No product recommendations have been published yet.";
+      notificationSummary.textContent = "There are no product picks yet.";
       return;
     }
 
-    const updatedAt = new Date(updates.updatedAt);
-    const feedStatus = Number.isNaN(updatedAt.valueOf())
-      ? "Latest stories are shown below."
-      : `Feed checked ${updatedAt.toLocaleString()}.`;
-    status.textContent = `${feedStatus} Showing ${Math.min(6, updates.items.length)} of ${updates.items.length} stories.`;
+    const checkedAt = new Date(recommendations.updatedAt);
+    status.textContent = Number.isNaN(checkedAt.valueOf())
+      ? `Showing ${Math.min(6, currentProducts.length)} of ${currentProducts.length} product picks.`
+      : `Recommendations checked ${checkedAt.toLocaleString()}. Showing ${Math.min(6, currentProducts.length)} of ${currentProducts.length}.`;
   } catch (error) {
-    console.error("Could not load technology updates:", error);
-    status.textContent = "Technology updates are temporarily unavailable.";
-    notificationSummary.textContent = "Notifications are temporarily unavailable.";
+    console.error("Could not load product recommendations:", error);
+    status.textContent = "Product recommendations are temporarily unavailable.";
+    notificationSummary.textContent = "Product notifications are temporarily unavailable.";
   }
 }
 
-function renderUpdateCards() {
-  const container = document.getElementById("technologyUpdates");
-  const showUpdatesButton = document.getElementById("showUpdatesButton");
-  const hasSearch = document.getElementById("searchInput").value.trim().length > 0;
-  const showAll = showAllUpdates || hasSearch;
-  const visibleUpdates = showAll ? currentUpdates : currentUpdates.slice(0, 6);
+function searchProducts() {
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const matchingProducts = currentProducts
+    .map((product, index) => ({ product, index }))
+    .filter(({ product }) => `${product.name} ${product.category} ${product.summary} ${product.reason}`.toLowerCase().includes(query));
+  const showAll = showAllProducts || query.length > 0;
+  const visibleProducts = showAll ? matchingProducts : matchingProducts.slice(0, 6);
 
-  container.replaceChildren(...visibleUpdates.map(createUpdateCard));
-  showUpdatesButton.hidden = currentUpdates.length <= 6 || hasSearch;
-  showUpdatesButton.setAttribute("aria-expanded", String(showAllUpdates));
-  showUpdatesButton.textContent = showAllUpdates ? "Show fewer updates" : `Show all ${currentUpdates.length} updates`;
+  document.getElementById("productRecommendations")
+    .replaceChildren(...visibleProducts.map(({ product, index }) => createProductCard(product, index)));
+
+  const hasProducts = currentProducts.length > 0;
+  const emptyState = document.getElementById("productEmptyState");
+  const noSearchResults = document.getElementById("noSearchResults");
+  const showAllButton = document.getElementById("showUpdatesButton");
+  emptyState.hidden = hasProducts;
+  noSearchResults.hidden = !hasProducts || matchingProducts.length > 0 || !query;
+  showAllButton.hidden = !hasProducts || hasProducts && currentProducts.length <= 6 || Boolean(query);
+  showAllButton.setAttribute("aria-expanded", String(showAllProducts));
+  showAllButton.textContent = showAllProducts
+    ? "Show fewer product picks"
+    : `Show all ${currentProducts.length} product picks`;
+
+  document.getElementById("searchStatus").textContent = query
+    ? `${matchingProducts.length} product pick${matchingProducts.length === 1 ? "" : "s"} found.`
+    : "Search published product recommendations.";
 }
 
-const seenUpdateStorageKey = "tenzyHubSeenTechnologyUpdates";
+const seenProductStorageKey = "tenzyHubSeenProductRecommendations";
 
-function getUpdateKey(update) {
-  return [update.type, update.source, update.url || update.title, update.publishedAt].join("|");
+function getProductKey(product) {
+  return product.id || [product.name, product.officialUrl, product.checkedAt].join("|");
 }
 
-function readSeenUpdateKeys() {
+function readSeenProductKeys() {
   try {
-    const savedKeys = localStorage.getItem(seenUpdateStorageKey);
+    const savedKeys = localStorage.getItem(seenProductStorageKey);
     if (savedKeys === null) {
       return null;
     }
 
     const parsedKeys = JSON.parse(savedKeys);
     if (!Array.isArray(parsedKeys)) {
-      throw new TypeError("Saved update notifications must be an array");
+      throw new TypeError("Saved product notifications must be an array");
     }
     return new Set(parsedKeys.filter((key) => typeof key === "string"));
   } catch (error) {
-    console.warn("Could not read saved update notifications:", error);
+    console.warn("Could not read saved product notifications:", error);
     return new Set();
   }
 }
 
-function saveSeenUpdateKeys(updates) {
+function saveSeenProductKeys(products) {
   try {
-    localStorage.setItem(seenUpdateStorageKey, JSON.stringify(updates.map(getUpdateKey)));
+    localStorage.setItem(seenProductStorageKey, JSON.stringify(products.map(getProductKey)));
     return true;
   } catch (error) {
-    console.warn("Could not save viewed update notifications:", error);
+    console.warn("Could not save viewed product notifications:", error);
     return false;
   }
 }
 
-function renderNotifications(updates, unreadKeys) {
+function renderNotifications(recommendations, unreadKeys) {
   const badge = document.getElementById("notificationBadge");
   const summary = document.getElementById("notificationSummary");
   const list = document.getElementById("notificationList");
   const unreadCount = unreadKeys.size;
-  const updatedAt = new Date(updates.updatedAt);
 
   badge.hidden = unreadCount === 0;
   badge.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
   notificationButton.setAttribute(
     "aria-label",
     unreadCount > 0
-      ? `Open site update notifications, ${unreadCount} new`
-      : "Open site update notifications"
+      ? `Open product notifications, ${unreadCount} new`
+      : "Open product notifications"
   );
 
-  if (unreadCount > 0) {
-    summary.textContent = `${unreadCount} new technology update${unreadCount === 1 ? "" : "s"}.`;
-  } else if (Number.isNaN(updatedAt.valueOf())) {
-    summary.textContent = "Here are the latest technology updates.";
-  } else {
-    summary.textContent = `No new updates. Last checked ${updatedAt.toLocaleString()}.`;
-  }
+  summary.textContent = unreadCount > 0
+    ? `${unreadCount} new product recommendation${unreadCount === 1 ? "" : "s"}.`
+    : recommendations.items.length > 0
+      ? "You’re up to date with product picks."
+      : "There are no product picks yet.";
 
-  const notifications = updates.items.slice(0, 5).map((update, index) => {
+  const notifications = recommendations.items.slice(0, 5).map((product, index) => {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.className = "notification-item";
-    link.href = `#technology-update-${index}`;
+    link.href = `#product-recommendation-${index}`;
 
     const source = document.createElement("span");
     source.className = "notification-source";
-    source.textContent = update.type === "editorial" ? "TENZY-HUB" : update.source;
+    source.textContent = product.category;
     link.append(source);
 
-    if (unreadKeys.has(getUpdateKey(update))) {
+    if (unreadKeys.has(getProductKey(product))) {
       const label = document.createElement("span");
       label.className = "notification-new";
       label.textContent = "NEW";
@@ -184,7 +197,7 @@ function renderNotifications(updates, unreadKeys) {
 
     const title = document.createElement("span");
     title.className = "notification-title";
-    title.textContent = update.title;
+    title.textContent = product.name;
     link.append(title);
     item.append(link);
     return item;
@@ -192,44 +205,69 @@ function renderNotifications(updates, unreadKeys) {
   list.replaceChildren(...notifications);
 }
 
-function createUpdateCard(update, index) {
+function createProductCard(product, index) {
   const article = document.createElement("article");
-  article.className = "update-card";
-  article.id = `technology-update-${index}`;
+  article.className = "update-card product-card";
+  article.id = `product-recommendation-${index}`;
   article.dataset.searchable = "";
 
-  const label = document.createElement("p");
-  label.className = "update-source";
-  label.textContent = update.type === "editorial" ? "TENZY-HUB" : update.source;
-  article.append(label);
+  const category = document.createElement("p");
+  category.className = "update-source";
+  category.textContent = product.category;
+  article.append(category);
 
   const title = document.createElement("h3");
-  title.textContent = update.title;
+  title.textContent = product.name;
   article.append(title);
 
   const summary = document.createElement("p");
   summary.className = "update-summary";
-  summary.textContent = update.summary;
+  summary.textContent = product.summary;
   article.append(summary);
 
-  const date = document.createElement("p");
-  date.className = "update-date";
-  const publishedAt = new Date(update.publishedAt);
-  date.textContent = Number.isNaN(publishedAt.valueOf())
-    ? ""
-    : publishedAt.toLocaleDateString();
-  article.append(date);
+  const reasonTitle = document.createElement("h4");
+  reasonTitle.className = "product-reason-title";
+  reasonTitle.textContent = "Why it may help";
+  article.append(reasonTitle);
 
-  if (/^https?:\/\//i.test(update.url)) {
-    const link = document.createElement("a");
-    link.href = update.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = update.type === "editorial" ? "Read more →" : "Read source →";
-    article.append(link);
+  const reason = document.createElement("p");
+  reason.className = "product-reason";
+  reason.textContent = product.reason;
+  article.append(reason);
+
+  const source = document.createElement("p");
+  source.className = "update-date";
+  const date = new Date(product.checkedAt);
+  source.textContent = `Source: ${product.sourceName} · Checked ${date.toLocaleDateString()}`;
+  article.append(source);
+
+  const officialUrl = safeHttpsUrl(product.officialUrl);
+  if (officialUrl) {
+    article.append(createExternalLink(officialUrl, "Official product details"));
+  }
+
+  const affiliateUrl = safeHttpsUrl(product.affiliateUrl);
+  if (affiliateUrl) {
+    const disclosure = document.createElement("p");
+    disclosure.className = "affiliate-card-disclosure";
+    disclosure.textContent = "Affiliate link: Tenzy-Hub may earn a commission if you buy.";
+    article.append(disclosure);
+
+    const affiliateLink = createExternalLink(affiliateUrl, "View offer");
+    affiliateLink.classList.add("product-offer-link");
+    article.append(affiliateLink);
   }
 
   return article;
+}
+
+function createExternalLink(url, label) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer sponsored";
+  link.textContent = label;
+  return link;
 }
 
 const notificationWidget = document.getElementById("notificationWidget");
@@ -238,8 +276,8 @@ const notificationPanel = document.getElementById("notificationPanel");
 const showUpdatesButton = document.getElementById("showUpdatesButton");
 
 showUpdatesButton.addEventListener("click", () => {
-  showAllUpdates = !showAllUpdates;
-  searchContent();
+  showAllProducts = !showAllProducts;
+  searchProducts();
 });
 
 notificationButton.addEventListener("click", () => {
@@ -247,11 +285,11 @@ notificationButton.addEventListener("click", () => {
   notificationPanel.hidden = !isOpening;
   notificationButton.setAttribute("aria-expanded", String(isOpening));
 
-  if (isOpening && saveSeenUpdateKeys(currentUpdates)) {
+  if (isOpening && saveSeenProductKeys(currentProducts)) {
     document.getElementById("notificationBadge").hidden = true;
-    notificationButton.setAttribute("aria-label", "Open site update notifications");
+    notificationButton.setAttribute("aria-label", "Open product notifications");
     document.getElementById("notificationSummary").textContent =
-      "You’re up to date with the latest technology updates.";
+      "You’re up to date with product picks.";
     document.querySelectorAll(".notification-new").forEach((label) => label.remove());
   }
 });
@@ -280,7 +318,7 @@ document.addEventListener("keydown", (event) => {
 
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
-    loadTechnologyUpdates();
+    loadProductRecommendations();
   }
 });
 
@@ -327,9 +365,9 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-loadTechnologyUpdates();
+loadProductRecommendations();
 window.setInterval(() => {
   if (document.visibilityState === "visible") {
-    loadTechnologyUpdates();
+    loadProductRecommendations();
   }
 }, 5 * 60 * 1000);

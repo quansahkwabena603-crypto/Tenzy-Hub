@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102331">
 
-  <title>Tenzy-Hub | Ideas, projects, learning, and updates</title>
+  <title>Tenzy-Hub | Useful product recommendations</title>
 
   <meta
     name="description"
-    content="Explore useful updates, learning, projects, and events on Tenzy-Hub."
+    content="Discover useful products from legitimate sources, with transparent recommendations and affiliate disclosures."
   >
 
   <link rel="manifest" href="./manifest.webmanifest">
@@ -36,10 +36,7 @@
 
     <nav id="navMenu">
       <a href="#home">Home</a>
-      <a href="#technology-updates">Updates</a>
-      <a href="#projects">Projects</a>
-      <a href="#learning">Learning</a>
-      <a href="#events">Events</a>
+      <a href="#product-recommendations">Product picks</a>
       <a href="#about">About</a>
     </nav>
 
@@ -48,25 +45,25 @@
         class="notification-button"
         id="notificationButton"
         type="button"
-        aria-label="Open site update notifications"
+        aria-label="Open product notifications"
         aria-expanded="false"
         aria-controls="notificationPanel"
       >
         <span aria-hidden="true">🔔</span>
-        <span>Updates</span>
+        <span>Product picks</span>
         <span class="notification-badge" id="notificationBadge" hidden></span>
       </button>
 
       <div
         class="notification-panel"
         id="notificationPanel"
-        aria-label="Recent site updates"
+        aria-label="Recent product recommendations"
         hidden
       >
-        <h2>Recent updates</h2>
-        <p id="notificationSummary" role="status" aria-live="polite">Loading notifications...</p>
+        <h2>Recent product picks</h2>
+        <p id="notificationSummary" role="status" aria-live="polite">Loading product picks...</p>
         <ul class="notification-list" id="notificationList"></ul>
-        <a class="notification-all" href="#technology-updates">View all updates →</a>
+        <a class="notification-all" href="#product-recommendations">View product picks →</a>
       </div>
     </div>
   </header>
@@ -77,16 +74,15 @@
 
     <section id="home" class="hero">
       <div class="hero-content">
-        <p class="eyebrow">WELCOME TO TENZY-HUB</p>
-        <h1>Explore useful updates, learning, projects, and <span>events.</span></h1>
+        <p class="eyebrow">USEFUL FINDS, CLEAR SOURCES</p>
+        <h1>Products worth considering, <span>carefully chosen.</span></h1>
         <p class="hero-text">
-          Tenzy-Hub is my personal hub for ideas, projects, and learning—growing
-          one step at a time. Find useful technology updates, explore what I'm
-          building, and discover learning resources.
+          Tenzy-Hub is building a focused collection of useful products from
+          legitimate sources. Each recommendation will explain what it may help
+          with, where to learn more, and when it was checked.
         </p>
         <div class="hero-buttons">
-          <a href="#explore" class="btn primary">Explore the hub</a>
-          <a href="#technology-updates" class="btn secondary">Latest updates</a>
+          <a href="#product-recommendations" class="btn primary">Explore product picks</a>
           <button class="btn install-btn" id="installAppButton" type="button">
             Install Tenzy-Hub
           </button>
@@ -97,62 +93,61 @@
         </p>
       </div>
       <div class="hero-aside" aria-hidden="true">
-        <span class="hero-aside-label">A growing space</span>
+        <span class="hero-aside-label">Considered with care</span>
         <span class="hero-aside-mark">T<span>.</span>H</span>
-        <span class="hero-aside-caption">Ideas into progress.</span>
+        <span class="hero-aside-caption">Useful. Clear. Sourced.</span>
       </div>
     </section>
 
-    <!-- Main destinations -->
-    <section class="section explore-section" id="explore">
+    <!-- Product recommendations -->
+    <section class="section updates-section" id="product-recommendations">
       <div class="section-title">
-        <p class="eyebrow">START HERE</p>
-        <h2>What would you like to explore?</h2>
-        <p class="section-intro">Choose a path. New material will be added as the hub grows.</p>
+        <p class="eyebrow">PRODUCT RECOMMENDATIONS</p>
+        <h2>Helpful products, not hype</h2>
+        <p class="section-intro">
+          Recommendations will be added after checking the product details and
+          seller source. No product or income outcome is guaranteed.
+        </p>
       </div>
-
-      <div class="destination-grid">
-        <a class="destination-card" href="#technology-updates">
-          <span class="destination-number">01</span>
-          <h3>Updates</h3>
-          <p>Browse technology stories with links to their original sources.</p>
-          <span class="destination-link">Browse updates <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="destination-card" href="#projects">
-          <span class="destination-number">02</span>
-          <h3>Projects</h3>
-          <p>See the ideas and digital experiments taking shape.</p>
-          <span class="destination-link">Explore projects <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="destination-card" href="#learning">
-          <span class="destination-number">03</span>
-          <h3>Learning</h3>
-          <p>Explore topics and resources for continuous learning.</p>
-          <span class="destination-link">Explore learning <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="destination-card" href="#events">
-          <span class="destination-number">04</span>
-          <h3>Events</h3>
-          <p>Find upcoming events when they are announced.</p>
-          <span class="destination-link">View events <span aria-hidden="true">→</span></span>
-        </a>
+      <p class="affiliate-disclosure" id="affiliateDisclosure">
+        Some product links may be affiliate links. If a link earns Tenzy-Hub a
+        commission, it will be clearly labeled. Recommendations are not a
+        promise of income or results.
+      </p>
+      <p class="updates-status" id="updatesStatus" role="status" aria-live="polite">
+        Loading product recommendations...
+      </p>
+      <div class="updates-grid" id="productRecommendations"></div>
+      <div class="empty-state" id="productEmptyState" hidden>
+        <span class="empty-state-mark" aria-hidden="true">✳</span>
+        <h3>Product picks are being prepared</h3>
+        <p>
+          No products are listed yet. Recommendations will appear here after
+          their details and source have been reviewed.
+        </p>
       </div>
+      <p class="search-status product-search-empty" id="noSearchResults" role="status" hidden>
+        No product picks match that search.
+      </p>
+      <button class="show-updates-button" id="showUpdatesButton" type="button" hidden>
+        Show all product picks
+      </button>
     </section>
 
     <!-- Search -->
     <section class="search-section" id="site-search">
       <div class="search-content">
         <div>
-          <p class="eyebrow">FIND YOUR WAY</p>
-          <h2>Search Tenzy-Hub</h2>
-          <p>Search updates, projects, and learning topics.</p>
+          <p class="eyebrow">FIND A PRODUCT</p>
+          <h2>Search product picks</h2>
+          <p>Search published recommendations by name or category.</p>
         </div>
         <form class="search-box" id="siteSearchForm" role="search">
-          <label class="visually-hidden" for="searchInput">Search Tenzy-Hub</label>
+          <label class="visually-hidden" for="searchInput">Search product picks</label>
           <input
             type="search"
             id="searchInput"
-            placeholder="Try “technology” or “projects”"
+            placeholder="Search product picks"
           >
           <button type="submit">Search</button>
         </form>
@@ -160,121 +155,15 @@
       </div>
     </section>
 
-    <!-- Technology updates -->
-    <section class="section updates-section" id="technology-updates">
-      <div class="section-title section-heading-row">
-        <div>
-          <p class="eyebrow">LATEST UPDATES</p>
-          <h2>Technology, at a glance</h2>
-          <p class="section-intro">
-            A selection of stories from technology publications and Tenzy-Hub.
-            Follow the source link to read the full story.
-          </p>
-        </div>
-        <span class="section-note">Sources shown on every story</span>
-      </div>
-
-      <p class="updates-status" id="updatesStatus" role="status" aria-live="polite">
-        Loading technology updates...
-      </p>
-      <div class="updates-grid" id="technologyUpdates"></div>
-      <button class="show-updates-button" id="showUpdatesButton" type="button" hidden>
-        Show all updates
-      </button>
-    </section>
-
-
-    <!-- Projects -->
-    <section class="section projects-section" id="projects">
-      <div class="section-title">
-        <p class="eyebrow">PROJECTS</p>
-        <h2>Ideas in progress</h2>
-        <p class="section-intro">A look at what I'm building and exploring, one step at a time.</p>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card" data-searchable>
-          <span class="project-number">01 / PLATFORM</span>
-          <h3>Tenzy-Hub</h3>
-          <p>
-            A personal digital hub for sharing ideas, learning, projects,
-            useful updates, and more over time.
-          </p>
-        </article>
-        <article class="project-card" data-searchable>
-          <span class="project-number">02 / EXPERIMENTS</span>
-          <h3>Digital Experiments</h3>
-          <p>
-            Exploring websites, applications, automation, and emerging
-            technologies through hands-on projects.
-          </p>
-        </article>
-        <article class="project-card" data-searchable>
-          <span class="project-number">03 / WHAT'S NEXT</span>
-          <h3>Future ideas</h3>
-          <p>
-            New ideas will be added as they become clear and ready to share.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Learning -->
-    <section class="section learning-section" id="learning">
-      <div class="section-title">
-        <p class="eyebrow">LEARNING</p>
-        <h2>Keep discovering</h2>
-        <p class="section-intro">
-          A growing collection of topics to explore. Learning resources will be
-          added and clearly attributed as they are selected.
-        </p>
-      </div>
-      <div class="learning-grid">
-        <article class="learning-card" data-searchable>
-          <span class="learning-index">A</span>
-          <h3>Technology</h3>
-          <p>Digital tools, artificial intelligence, websites, apps, and ideas shaping the future.</p>
-        </article>
-        <article class="learning-card" data-searchable>
-          <span class="learning-index">B</span>
-          <h3>Knowledge</h3>
-          <p>Psychology, communication, strategy, and ways to understand the world.</p>
-        </article>
-        <article class="learning-card" data-searchable>
-          <span class="learning-index">C</span>
-          <h3>Personal growth</h3>
-          <p>Skills, discipline, confidence, and a mindset focused on steady improvement.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Events -->
-    <section class="section events-section" id="events">
-      <div class="section-title">
-        <p class="eyebrow">EVENTS</p>
-        <h2>What's coming up</h2>
-        <p class="section-intro">Upcoming events will be listed here with their date, time, and source.</p>
-      </div>
-      <div class="empty-state">
-        <span class="empty-state-mark" aria-hidden="true">—</span>
-        <h3>No events posted yet</h3>
-        <p>Check back later. Event details will be added when they are confirmed.</p>
-      </div>
-    </section>
-
     <!-- About -->
     <section class="about" id="about">
-
       <p class="eyebrow">ABOUT TENZY-HUB</p>
-
-      <h2>A personal hub, growing over time</h2>
-
+      <h2>Useful recommendations, shared transparently</h2>
       <p>
-        Tenzy-Hub is my personal space for ideas, projects, and learning.
-        It is being built step by step, with useful and clearly sourced
-        information for everyone who visits.
+        Tenzy-Hub is building a focused place to discover products that may
+        help. We aim to cite legitimate sellers, show when details were checked,
+        and clearly disclose affiliate relationships.
       </p>
-
     </section>
 
   </main>
@@ -284,14 +173,8 @@
   <footer>
 
     <div class="footer-logo">Tenzy-Hub</div>
-
-    <p>
-      Knowledge • Technology • Growth
-    </p>
-
-    <p class="copyright">
-      © 2026 Tenzy-Hub. Built step by step.
-    </p>
+    <p>Thoughtful product recommendations, with clear sources.</p>
+    <p class="copyright">© 2026 Tenzy-Hub. Product picks are informational; verify details with the seller.</p>
 
   </footer>
 

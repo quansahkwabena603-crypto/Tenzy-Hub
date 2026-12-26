@@ -1,37 +1,34 @@
 # Tenzy-Hub
-Tenzy Hub is my personal digital home for sharing my projects, knowledge, ideas, learning journey, technology, and personal growth.  Main goal: Build my own digital foundation step by step, starting simple and upgrading it over time with better design, new features, interactive tools, and additional projects.
 
-## Technology updates
+Tenzy-Hub is focused on useful product recommendations from legitimate
+sources. Recommendations will explain what a product may help with, show
+where to verify its details, and display when it was last checked. The site
+does not promise income or product results.
 
-The homepage reads `technology-updates.json`. GitHub Actions refreshes it from
-the RSS feeds listed in `data/technology-feeds.json` every six hours and on a
-manual workflow run. To add or remove sources, edit that feed list.
+## Product recommendations
 
-To publish your own technology updates, edit `data/technology-editorial.json`
-and add an item with a `title`, `summary`, `publishedAt`, and optional `url`.
-Run the **Deploy static content to Pages** workflow manually to publish it
-immediately; otherwise, the next scheduled refresh will include it. Updates
-from feeds and your own posts are displayed together.
+The public site currently reads `product-recommendations.json`, which is
+intentionally empty until products and sources have been reviewed. Each
+published product should include its name, category, summary, why it may help,
+official product URL, source name, and review date. Affiliate links are
+optional and are labeled clearly when present.
 
-The **Updates** control in the header lists recent stories and marks unseen
-stories for each browser. Selecting a notification jumps to its story on the
-page. While the page is open, it checks for new feed data every five minutes;
-feed sources themselves refresh every six hours. These are in-page
-notifications, not browser push notifications.
+The header notification control lists newly published product picks. The
+search searches the product recommendations. No technology-news RSS feed is
+used on the public site.
 
 ## Installable website app
 
 Tenzy-Hub includes a web app manifest and service worker so supported browsers
 can offer an **Install Tenzy-Hub** option. On Android, use the browser menu to
 install or add the site to the home screen. On iPhone, open the site in Safari,
-tap Share, then choose **Add to Home Screen**. The app shell and most recently
-cached updates can be available offline. This is an installable website, not
-yet a separately published Google Play or Apple App Store app.
+tap Share, then choose **Add to Home Screen**. This is an installable website,
+not yet a separate Google Play or Apple App Store app.
 
-## Private project and publishing dashboard
+## Private dashboard foundation
 
-The Supabase database schema and owner-only access rules are prepared in
-[`supabase/schema.sql`](supabase/schema.sql). Follow
-[`supabase/README.md`](supabase/README.md) to create your owner account and run
-the schema. This sets up the database only; the website is not connected to
-Supabase until the project URL and a publishable/anon key are configured.
+[`supabase/schema.sql`](supabase/schema.sql) prepares published product picks
+for public reading while keeping drafts, project work, and plans owner-only.
+Follow [`supabase/README.md`](supabase/README.md) to set the owner UUID before
+running the schema. This is only the database foundation; the live website is
+not yet connected to Supabase and no dashboard login is available yet.
