@@ -332,6 +332,41 @@ nav a:hover {
   background: rgba(255, 255, 255, 0.1);
 }
 
+.share-btn {
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.share-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.share-status,
+.share-fallback-link {
+  display: block;
+  color: #d1dfe3;
+  font-size: 14px;
+  margin-top: 12px;
+  user-select: text;
+}
+
+.share-status[hidden],
+.share-fallback-link[hidden] {
+  display: none;
+}
+
+.share-fallback-link {
+  color: #70d5ca;
+  overflow-wrap: anywhere;
+}
+
+.share-btn:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 3px;
+}
+
 .install-help {
   max-width: 620px;
   margin-top: 14px;

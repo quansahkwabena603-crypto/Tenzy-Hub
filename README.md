@@ -17,6 +17,13 @@ The header notification control lists newly published product picks. The
 search searches the product recommendations. No technology-news RSS feed is
 used on the public site.
 
+## Sharing the site
+
+Use **Share Tenzy-Hub** to open the phone's share sheet, or copy the website
+link on browsers without a share sheet. Open Graph and X/Twitter metadata help
+social apps show the site name and description with the link. Product
+recommendations must be published before friends can browse product resources.
+
 ## Installable website app
 
 Tenzy-Hub includes a web app manifest and service worker so supported browsers

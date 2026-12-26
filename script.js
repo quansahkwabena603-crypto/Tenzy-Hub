@@ -13,6 +13,50 @@ document.getElementById("siteSearchForm").addEventListener("submit", (event) => 
   event.preventDefault();
   searchProducts();
 });
+document.getElementById("shareButton").addEventListener("click", shareWebsite);
+
+async function shareWebsite() {
+  const shareStatus = document.getElementById("shareStatus");
+  const fallbackLink = document.getElementById("shareFallbackLink");
+  const url = document.querySelector('link[rel="canonical"]').href;
+  const shareData = {
+    title: "Tenzy-Hub",
+    text: "Explore Tenzy-Hub’s useful product recommendations.",
+    url,
+  };
+
+  shareStatus.hidden = true;
+  fallbackLink.hidden = true;
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") {
+        return;
+      }
+      console.error("Could not open the system share sheet:", error);
+    }
+  }
+
+  if (navigator.clipboard?.writeText && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(url);
+      shareStatus.textContent = "Website link copied. Send it to a friend.";
+      shareStatus.hidden = false;
+      return;
+    } catch (error) {
+      console.error("Could not copy the website link:", error);
+    }
+  }
+
+  fallbackLink.href = url;
+  fallbackLink.textContent = url;
+  fallbackLink.hidden = false;
+  shareStatus.textContent = "Copy this website link to share it:";
+  shareStatus.hidden = false;
+}
 
 document.querySelectorAll("#navMenu a").forEach((link) => {
   link.addEventListener("click", () => {
